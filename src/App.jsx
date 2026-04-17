@@ -19,20 +19,20 @@ const products = productsData.map((product) => ({
 }))
 
 const heroProduct =
-  products.find((product) => product.id === 'back-street-white-2') ?? products[0]
+  products.find((product) => product.id === 'back-street-white-1') ?? products[0]
 
 export default function App() {
   useLenis()
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-obsidian text-white">
+    <div className="relative min-h-screen overflow-hidden bg-obsidian text-stone-900">
       <Grain />
-      <div className="pointer-events-none fixed inset-0 bg-radial opacity-80" />
+      <div className="pointer-events-none fixed inset-0 bg-radial opacity-90" />
 
       <main className="relative z-10">
         <HeroSection product={heroProduct} />
         <StorySection />
-        <SectionDivider label="Предложение по мерчу / 2026" />
+        <SectionDivider label="Miuccia Cafe / Capsule Merch / 2026" />
 
         <section id="products" className="relative">
           {products.map((product, index) => (
@@ -45,9 +45,9 @@ export default function App() {
           ))}
         </section>
 
-        <SectionDivider label="Материалы" />
+        <SectionDivider label="Материалы капсулы" />
         <MaterialsSection items={materials} texture={products[2].print} />
-        <SectionDivider label="Технологии нанесения" />
+        <SectionDivider label="Технологии исполнения" />
         <TechniquesSection items={techniques} products={products} />
         <FinalSection />
       </main>

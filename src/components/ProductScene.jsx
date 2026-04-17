@@ -41,7 +41,7 @@ export function ProductScene({ product, index, align = 'left' }) {
           initial={{ opacity: 0, scale: 1.14, filter: 'blur(18px)' }}
           animate={isVisible ? { opacity: 0.54, scale: 1, filter: 'blur(0px)' } : {}}
           transition={{ duration: 1.1, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className={`pointer-events-none absolute top-[3%] z-0 w-[108vw] object-contain mix-blend-screen lg:hidden ${
+          className={`pointer-events-none absolute top-[3%] z-0 w-[108vw] object-contain opacity-30 mix-blend-multiply lg:hidden ${
             isRight ? 'left-[-16vw]' : 'right-[-16vw]'
           }`}
         />
@@ -52,19 +52,19 @@ export function ProductScene({ product, index, align = 'left' }) {
           loading="lazy"
           style={{ y: printY }}
           initial={{ opacity: 0, scale: 1.12, filter: 'blur(20px)' }}
-          animate={isVisible ? { opacity: 0.4, scale: 1, filter: 'blur(0px)' } : {}}
+          animate={isVisible ? { opacity: 0.24, scale: 1, filter: 'blur(0px)' } : {}}
           transition={{ duration: 1.2, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className={`pointer-events-none absolute top-1/2 z-0 hidden max-h-[95vh] w-[56vw] -translate-y-1/2 object-contain mix-blend-screen lg:block ${
+          className={`pointer-events-none absolute top-1/2 z-0 hidden max-h-[95vh] w-[56vw] -translate-y-1/2 object-contain mix-blend-multiply lg:block ${
             isRight ? 'left-[-4vw]' : 'right-[-4vw]'
           }`}
         />
-        <div className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(180deg,rgba(10,10,10,0.56),rgba(10,10,10,0.18),rgba(10,10,10,0.94))] lg:bg-[linear-gradient(90deg,rgba(10,10,10,0.88),rgba(10,10,10,0.4),rgba(10,10,10,0.88))]" />
-        <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,rgba(255,122,0,0.14),transparent_52%)]" />
+        <div className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(180deg,rgba(249,245,240,0.82),rgba(245,239,232,0.36),rgba(239,230,220,0.96))] lg:bg-[linear-gradient(90deg,rgba(249,245,240,0.92),rgba(246,240,233,0.42),rgba(240,232,223,0.92))]" />
+        <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,rgba(143,34,49,0.08),transparent_52%)]" />
 
         <div className="flex min-h-screen items-center lg:sticky lg:top-0">
           <div
             ref={revealRef}
-            className={`relative z-10 grid w-full items-end gap-5 pt-[24vh] sm:gap-8 sm:pt-[28vh] lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:pt-0 ${
+            className={`relative z-10 grid w-full items-end gap-5 pt-[20vh] sm:gap-8 sm:pt-[24vh] lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:pt-0 ${
               isRight ? 'lg:[&>*:first-child]:order-2' : ''
             }`}
           >
@@ -76,7 +76,7 @@ export function ProductScene({ product, index, align = 'left' }) {
               animate={isVisible ? { opacity: 1, filter: 'blur(0px)' } : {}}
               transition={{ duration: 0.9 }}
               whileHover="hover"
-              className="group relative mx-auto w-full max-w-[30rem] overflow-hidden rounded-[1.6rem] border border-white/10 bg-white/[0.03] p-3 text-left shadow-glow sm:rounded-[2rem] sm:p-4 lg:max-w-none"
+              className="group relative mx-auto w-full max-w-[30rem] overflow-hidden rounded-[1.6rem] border border-stone-900/10 bg-white/65 p-3 text-left shadow-glow sm:rounded-[2rem] sm:p-4 lg:max-w-none"
               aria-label={`Открыть модель ${product.name}`}
             >
               <motion.div
@@ -84,7 +84,7 @@ export function ProductScene({ product, index, align = 'left' }) {
                 initial="rest"
                 animate="rest"
                 whileHover="hover"
-                className="relative overflow-hidden rounded-[1.2rem] bg-[linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.01))] sm:rounded-[1.5rem]"
+                className="relative overflow-hidden rounded-[1.2rem] bg-[linear-gradient(180deg,rgba(255,255,255,0.62),rgba(250,244,238,0.36))] sm:rounded-[1.5rem]"
               >
                 <motion.div
                   initial={{ clipPath: 'inset(0 100% 0 0)' }}
@@ -100,8 +100,8 @@ export function ProductScene({ product, index, align = 'left' }) {
                   />
                 </motion.div>
               </motion.div>
-              <div className="absolute bottom-4 right-4 rounded-full border border-white/12 bg-black/45 px-3 py-2 text-[9px] uppercase tracking-[0.24em] text-zinc-100 backdrop-blur-sm sm:text-[10px]">
-                Нажми, чтобы открыть
+              <div className="absolute bottom-4 right-4 rounded-full border border-stone-900/10 bg-white/72 px-3 py-2 text-[9px] uppercase tracking-[0.24em] text-stone-700 backdrop-blur-sm sm:text-[10px]">
+                Открыть образ
               </div>
             </motion.button>
 
@@ -110,35 +110,35 @@ export function ProductScene({ product, index, align = 'left' }) {
               initial={{ opacity: 0, y: 60 }}
               animate={isVisible ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.85, delay: 0.15 }}
-              className={`relative mx-auto w-full max-w-[34rem] rounded-[1.5rem] border border-white/10 bg-black/34 p-5 backdrop-blur-md sm:p-6 lg:max-w-none lg:border-none lg:bg-transparent lg:p-0 lg:backdrop-blur-0 ${isRight ? 'lg:pr-8' : 'lg:pl-8'}`}
+              className={`relative mx-auto w-full max-w-[34rem] rounded-[1.5rem] border border-stone-900/10 bg-white/62 p-5 backdrop-blur-md sm:p-6 lg:max-w-none lg:border-none lg:bg-transparent lg:p-0 lg:backdrop-blur-0 ${isRight ? 'lg:pr-8' : 'lg:pl-8'}`}
             >
-              <div className="mb-4 flex items-center gap-3 text-[9px] uppercase tracking-[0.28em] text-zinc-500 sm:mb-5 sm:gap-4 sm:text-[10px] sm:tracking-[0.35em]">
+              <div className="mb-4 flex items-center gap-3 text-[9px] uppercase tracking-[0.28em] text-stone-500 sm:mb-5 sm:gap-4 sm:text-[10px] sm:tracking-[0.35em]">
                 <span>{String(index + 1).padStart(2, '0')}</span>
-                <span className="h-px w-14 bg-white/10" />
+                <span className="h-px w-14 bg-stone-900/10" />
                 <span className="text-acid">{product.tag}</span>
               </div>
 
-              <h3 className="max-w-xl text-[14vw] font-semibold uppercase leading-[0.84] tracking-poster text-white sm:text-[11vw] lg:text-[6vw]">
+              <h3 className="font-editorial max-w-xl text-[12vw] font-semibold uppercase leading-[0.9] tracking-[0.02em] text-stone-900 sm:text-[9vw] lg:text-[6vw]">
                 {product.name}
               </h3>
 
-              <p className="mt-4 max-w-md text-[10px] uppercase tracking-[0.26em] text-zinc-500 sm:mt-6 sm:text-sm sm:tracking-[0.34em]">
+              <p className="mt-4 max-w-md text-[9px] uppercase tracking-[0.22em] text-stone-500 sm:mt-6 sm:text-sm sm:tracking-[0.34em]">
                 {product.tone}
               </p>
 
-              <p className="mt-4 max-w-lg text-[14px] leading-relaxed text-zinc-100 sm:hidden">
+              <p className="mt-4 max-w-lg text-[14px] leading-relaxed text-stone-700 sm:hidden">
                 {product.shortDescription ?? product.description}
               </p>
 
-              <p className="mt-6 hidden max-w-lg text-[15px] leading-relaxed text-zinc-300 sm:mt-8 sm:block sm:text-lg">
+              <p className="mt-6 hidden max-w-lg text-[15px] leading-relaxed text-stone-700 sm:mt-8 sm:block sm:text-[17px]">
                 {product.description}
               </p>
 
               <div className="mt-6 flex flex-wrap gap-2.5 sm:mt-10 sm:gap-4">
-                <div className="rounded-full border border-acid/25 bg-acid/10 px-3.5 py-2 text-[9px] uppercase tracking-[0.24em] text-acid sm:px-5 sm:py-3 sm:text-[11px] sm:tracking-[0.34em]">
+                <div className="rounded-full border border-acid/15 bg-acid/10 px-3.5 py-2 text-[9px] uppercase tracking-[0.24em] text-acid sm:px-5 sm:py-3 sm:text-[11px] sm:tracking-[0.34em]">
                   {product.technique}
                 </div>
-                <div className="rounded-full border border-white/10 px-3.5 py-2 text-[9px] uppercase tracking-[0.24em] text-zinc-300 sm:px-5 sm:py-3 sm:text-[11px] sm:tracking-[0.34em]">
+                <div className="rounded-full border border-stone-900/10 bg-white/45 px-3.5 py-2 text-[9px] uppercase tracking-[0.24em] text-stone-600 sm:px-5 sm:py-3 sm:text-[11px] sm:tracking-[0.34em]">
                   {product.frontTechnique}
                 </div>
               </div>
@@ -150,7 +150,7 @@ export function ProductScene({ product, index, align = 'left' }) {
       <AnimatePresence>
         {isOpen ? (
           <motion.div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/88 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#e9e1d8]/88 p-4 backdrop-blur-md"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -161,17 +161,17 @@ export function ProductScene({ product, index, align = 'left' }) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.98, y: 16 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="relative w-full max-w-3xl overflow-hidden rounded-[2rem] border border-white/10 bg-[#101010] p-4 shadow-[0_0_80px_rgba(255,122,0,0.16)] sm:p-5"
+              className="relative w-full max-w-3xl overflow-hidden rounded-[2rem] border border-stone-900/10 bg-[#fbf7f2] p-4 shadow-[0_18px_70px_rgba(79,53,43,0.16)] sm:p-5"
               onClick={(event) => event.stopPropagation()}
             >
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="absolute right-4 top-4 rounded-full border border-white/10 bg-black/40 px-3 py-2 text-[10px] uppercase tracking-[0.24em] text-zinc-100"
+                className="absolute right-4 top-4 rounded-full border border-stone-900/10 bg-white/78 px-3 py-2 text-[10px] uppercase tracking-[0.24em] text-stone-700"
               >
                 Закрыть
               </button>
-              <div className="relative overflow-hidden rounded-[1.5rem] bg-[linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.01))]">
+              <div className="relative overflow-hidden rounded-[1.5rem] bg-[linear-gradient(180deg,rgba(255,255,255,0.6),rgba(249,245,240,0.35))]">
                 <img
                   src={product.mockup}
                   alt={product.name}

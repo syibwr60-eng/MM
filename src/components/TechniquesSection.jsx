@@ -11,9 +11,9 @@ const icons = {
 export function TechniquesSection({ items, products }) {
   const { ref, isVisible } = useReveal()
   const techniqueBackdrops = [
-    products.find((product) => product.id === 'shadow-front')?.print ?? products[0].print,
-    products.find((product) => product.id === 'back-street-white-2')?.print ?? products[1].print,
-    products.find((product) => product.id === 'back-punk-black')?.print ?? products[2].print,
+    products.find((product) => product.id === 'back-street-white-1')?.print ?? products[0].print,
+    products.find((product) => product.id === 'back-street-black')?.print ?? products[1].print,
+    products.find((product) => product.id === 'shadow-front')?.print ?? products[2].print,
   ]
 
   return (
@@ -21,7 +21,7 @@ export function TechniquesSection({ items, products }) {
       ref={ref}
       className="relative overflow-hidden px-5 py-20 sm:px-8 lg:px-12 lg:py-24"
     >
-      <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr]">
+      <div className="grid gap-10 xl:grid-cols-[0.72fr_1.28fr]">
         <div>
           <motion.p
             initial={{ opacity: 0, y: 24 }}
@@ -35,13 +35,13 @@ export function TechniquesSection({ items, products }) {
             initial={{ opacity: 0, y: 44 }}
             animate={isVisible ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.9, delay: 0.1 }}
-            className="mt-5 max-w-md text-[13vw] font-semibold uppercase leading-[0.88] tracking-poster text-white sm:text-[9vw] lg:text-[5.4vw]"
+            className="font-editorial mt-5 max-w-md text-[12vw] font-semibold uppercase leading-[0.9] tracking-[0.01em] text-stone-900 sm:text-[8vw] lg:text-[4.6vw]"
           >
-            Три способа сделать мерч сильнее.
+            Три аккуратных способа собрать капсулу.
           </motion.h2>
         </div>
 
-        <div className="grid gap-6">
+        <div className="grid gap-5 sm:gap-6">
           {items.map((item, index) => {
             const Icon = icons[item.title]
             const backdrop = techniqueBackdrops[index]
@@ -52,31 +52,31 @@ export function TechniquesSection({ items, products }) {
                 initial={{ opacity: 0, y: 48 }}
                 animate={isVisible ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.8, delay: 0.14 + index * 0.12 }}
-                className="group relative overflow-hidden rounded-[1.7rem] border border-white/10 bg-white/[0.03] p-5"
+                className="group relative overflow-hidden rounded-[1.7rem] border border-stone-900/10 bg-white/60 p-4 shadow-[0_18px_48px_rgba(79,53,43,0.08)] sm:p-5"
               >
-                <div className="relative z-10 grid gap-4 lg:grid-cols-[0.6fr_0.4fr] lg:items-center">
+                <div className="relative z-10 grid gap-4 md:gap-5 xl:grid-cols-[minmax(0,0.68fr)_minmax(12rem,0.32fr)] xl:items-center">
                   <div>
-                    <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full border border-acid/25 bg-acid/10 text-acid">
+                    <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full border border-acid/15 bg-acid/10 text-acid">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <p className="text-[10px] uppercase tracking-[0.32em] text-zinc-500">
+                    <p className="text-[9px] uppercase tracking-[0.28em] text-stone-500 sm:text-[10px] sm:tracking-[0.32em]">
                       {item.kicker}
                     </p>
-                    <h3 className="mt-2 text-2xl font-semibold uppercase tracking-poster text-white sm:text-3xl">
+                    <h3 className="font-editorial mt-2 text-[1.8rem] font-semibold uppercase leading-[0.92] tracking-[0.03em] text-stone-900 sm:text-3xl">
                       {item.title}
                     </h3>
-                    <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-300 sm:text-base">
+                    <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-stone-700 sm:text-[15px]">
                       {item.body}
                     </p>
                   </div>
-                  <div className="relative overflow-hidden rounded-[1.3rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,122,0,0.12),rgba(255,255,255,0.02))] p-3">
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,122,0,0.18),transparent_60%)]" />
-                    <div className="relative flex min-h-[14rem] items-center justify-center rounded-[1rem] bg-black/20 p-3">
+                  <div className="relative overflow-hidden rounded-[1.3rem] border border-stone-900/10 bg-[linear-gradient(180deg,rgba(143,34,49,0.08),rgba(255,255,255,0.5))] p-3 xl:self-stretch">
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(143,34,49,0.12),transparent_60%)]" />
+                    <div className="relative flex min-h-[11rem] items-center justify-center rounded-[1rem] bg-white/60 p-3 sm:min-h-[12rem] xl:min-h-[13rem]">
                       <img
                         src={backdrop}
                         alt=""
                         loading="lazy"
-                        className="max-h-[17rem] w-full object-contain mix-blend-screen transition duration-700 group-hover:scale-105"
+                        className="max-h-[10rem] w-full object-contain mix-blend-multiply transition duration-700 group-hover:scale-105 sm:max-h-[11rem] xl:max-h-[12rem]"
                       />
                     </div>
                   </div>

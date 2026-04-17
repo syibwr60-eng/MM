@@ -4,22 +4,23 @@ export default {
   theme: {
     extend: {
       colors: {
-        obsidian: '#0a0a0a',
-        zincsoft: '#a1a1aa',
-        acid: '#ff7a00',
+        obsidian: '#f4eee7',
+        zincsoft: '#7e756d',
+        acid: '#8f2231',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['Manrope', 'system-ui', 'sans-serif'],
+        serif: ['Cormorant Garamond', 'Georgia', 'serif'],
       },
       letterSpacing: {
         poster: '-0.06em',
       },
       boxShadow: {
-        glow: '0 0 80px rgba(255, 122, 0, 0.16)',
+        glow: '0 22px 70px rgba(79, 53, 43, 0.12)',
       },
       backgroundImage: {
         radial:
-          'radial-gradient(circle at top, rgba(255,122,0,0.18), transparent 38%)',
+          'radial-gradient(circle at top, rgba(143,34,49,0.08), transparent 42%)',
       },
     },
   },
